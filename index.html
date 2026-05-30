@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>协助老年人进食进水 - 知识测试</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2e59a7 0%, #1a365d 100%);
+            color: #fff;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .quiz-container {
+            padding: 30px;
+        }
+
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border-left: 4px solid #2e59a7;
+        }
+
+        .question-number {
+            display: inline-block;
+            background: #2e59a7;
+            color: #fff;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            font-size: 14px;
+            margin-right: 10px;
+        }
+
+        .question-text {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .options {
+            list-style: none;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            background: #fff;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 15px;
+        }
+
+        .option:hover {
+            border-color: #2e59a7;
+            background: #f0f4ff;
+        }
+
+        .option.selected {
+            border-color: #2e59a7;
+            background: #e8f0fe;
+        }
+
+        .option input {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .option.correct {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+
+        .option.wrong {
+            border-color: #dc3545;
+            background: #f8d7da;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #2e59a7 0%, #1a365d 100%);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(46, 89, 167, 0.4);
+        }
+
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .result-container {
+            display: none;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .result-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .result-title {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .result-score {
+            font-size: 48px;
+            font-weight: bold;
+            color: #2e59a7;
+            margin-bottom: 20px;
+        }
+
+        .result-text {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .result-details {
+            text-align: left;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .result-detail-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #e9ecef;
+            font-size: 14px;
+        }
+
+        .result-detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-detail-item.correct {
+            color: #28a745;
+        }
+
+        .result-detail-item.wrong {
+            color: #dc3545;
+        }
+
+        .retry-btn {
+            padding: 14px 40px;
+            background: linear-gradient(135deg, #2e59a7 0%, #1a365d 100%);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .retry-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(46, 89, 167, 0.4);
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: #e9ecef;
+            border-radius: 2px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #2e59a7 0%, #1a365d 100%);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        .timer {
+            text-align: right;
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .timer.warning {
+            color: #dc3545;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>协助老年人进食进水 - 知识测试</h1>
+            <p>共 10 题，满分 100 分，请在 10 分钟内完成</p>
+        </div>
+        
+        <div class="quiz-container" id="quizContainer">
+            <div class="timer" id="timer">剩余时间：10:00</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+            
+            <div id="questions"></div>
+            
+            <button class="submit-btn" id="submitBtn" disabled>提交答案</button>
+        </div>
+        
+        <div class="result-container" id="resultContainer">
+            <div class="result-icon" id="resultIcon">🎉</div>
+            <div class="result-title" id="resultTitle">测试完成！</div>
+            <div class="result-score" id="resultScore">0/100</div>
+            <div class="result-text" id="resultText"></div>
+            
+            <div class="result-details" id="resultDetails"></div>
+            
+            <button class="retry-btn" id="retryBtn">重新测试</button>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                question: "协助老年人进食进水操作的核心目标是什么？",
+                options: [
+                    { text: "快速完成进食任务", isCorrect: false },
+                    { text: "确保操作的安全性、舒适性与人文关怀", isCorrect: true },
+                    { text: "减少护理人员工作量", isCorrect: false },
+                    { text: "提高老年人进食速度", isCorrect: false }
+                ]
+            },
+            {
+                question: "操作前准备中，环境评估的要求是什么？",
+                options: [
+                    { text: "环境热闹、有背景音乐", isCorrect: false },
+                    { text: "环境安静、整洁、无干扰，光线充足", isCorrect: true },
+                    { text: "环境昏暗、安静", isCorrect: false },
+                    { text: "环境开放、人多热闹", isCorrect: false }
+                ]
+            },
+            {
+                question: "下列哪项不属于物品准备的内容？",
+                options: [
+                    { text: "适合老年人的餐具（如防滑碗、吸管杯）", isCorrect: false },
+                    { text: "食物（根据医嘱或营养评估）", isCorrect: false },
+                    { text: "围兜、湿纸巾", isCorrect: false },
+                    { text: "急救药品", isCorrect: true }
+                ]
+            },
+            {
+                question: "状态评估需要评估老年人哪些方面？",
+                options: [
+                    { text: "仅评估意识状态", isCorrect: false },
+                    { text: "意识、吞咽功能、口腔状况及情绪", isCorrect: true },
+                    { text: "仅评估经济状况", isCorrect: false },
+                    { text: "仅评估身体外观", isCorrect: false }
+                ]
+            },
+            {
+                question: "协助老年人进食时，体位应该如何摆放？",
+                options: [
+                    { text: "平卧位", isCorrect: false },
+                    { text: "坐位或半卧位（床头抬高30°-45°）", isCorrect: true },
+                    { text: "俯卧位", isCorrect: false },
+                    { text: "侧卧位", isCorrect: false }
+                ]
+            },
+            {
+                question: "对于吞咽能力较弱的老年人，食物应该如何处理？",
+                options: [
+                    { text: "保持大块原状", isCorrect: false },
+                    { text: "切成小块或制成糊状", isCorrect: true },
+                    { text: "只提供流质食物", isCorrect: false },
+                    { text: "提供干硬食物锻炼咀嚼", isCorrect: false }
+                ]
+            },
+            {
+                question: "喂食时一口量应该是多少？",
+                options: [
+                    { text: "约1汤匙", isCorrect: false },
+                    { text: "约1/3-1/2汤匙", isCorrect: true },
+                    { text: "约2汤匙", isCorrect: false },
+                    { text: "尽量多喂", isCorrect: false }
+                ]
+            },
+            {
+                question: "喂食速度应该如何控制？",
+                options: [
+                    { text: "快速喂食，节省时间", isCorrect: false },
+                    { text: "速度宜慢，待老年人完全吞咽后再喂下一口", isCorrect: true },
+                    { text: "匀速喂食即可", isCorrect: false },
+                    { text: "根据护理人员节奏决定", isCorrect: false }
+                ]
+            },
+            {
+                question: "喂食过程中需要特别注意什么？",
+                options: [
+                    { text: "专注于完成任务，无需交流", isCorrect: false },
+                    { text: "观察老年人咀嚼和吞咽情况，防止呛咳", isCorrect: true },
+                    { text: "只需要按时喂食，无需观察", isCorrect: false },
+                    { text: "尽量让老年人自己进食", isCorrect: false }
+                ]
+            },
+            {
+                question: "喂食过程中如何体现人文关怀？",
+                options: [
+                    { text: "保持沉默，快速完成", isCorrect: false },
+                    { text: "保持耐心，与老年人亲切交流，营造轻松氛围", isCorrect: true },
+                    { text: "边喂食边玩手机", isCorrect: false },
+                    { text: "催促老年人尽快吃完", isCorrect: false }
+                ]
+            }
+        ];
+
+        let currentAnswers = {};
+        let timeLeft = 600;
+        let timerInterval = null;
+
+        function renderQuestions() {
+            const questionsContainer = document.getElementById('questions');
+            questionsContainer.innerHTML = '';
+            
+            quizData.forEach((item, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.innerHTML = `
+                    <div class="question-number">${index + 1}</div>
+                    <div class="question-text">${item.question}</div>
+                    <ul class="options">
+                        ${item.options.map((option, optIndex) => `
+                            <li class="option" data-question="${index}" data-option="${optIndex}">
+                                <input type="radio" name="question_${index}" value="${optIndex}">
+                                <span>${String.fromCharCode(65 + optIndex)}. ${option.text}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                `;
+                questionsContainer.appendChild(questionDiv);
+            });
+
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', () => {
+                    const questionIndex = option.dataset.question;
+                    document.querySelectorAll(`.option[data-question="${questionIndex}"]`).forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    option.classList.add('selected');
+                    currentAnswers[questionIndex] = parseInt(option.dataset.option);
+                    updateProgress();
+                    checkAllAnswered();
+                });
+            });
+        }
+
+        function updateProgress() {
+            const answered = Object.keys(currentAnswers).length;
+            const total = quizData.length;
+            const progress = (answered / total) * 100;
+            document.getElementById('progressFill').style.width = `${progress}%`;
+        }
+
+        function checkAllAnswered() {
+            const allAnswered = Object.keys(currentAnswers).length === quizData.length;
+            document.getElementById('submitBtn').disabled = !allAnswered;
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                const timerElement = document.getElementById('timer');
+                timerElement.textContent = `剩余时间：${minutes}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 60) {
+                    timerElement.classList.add('warning');
+                }
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    submitQuiz();
+                }
+            }, 1000);
+        }
+
+        function submitQuiz() {
+            clearInterval(timerInterval);
+            
+            let score = 0;
+            const results = [];
+            
+            quizData.forEach((item, index) => {
+                const userAnswer = currentAnswers[index];
+                const isCorrect = userAnswer !== undefined && item.options[userAnswer].isCorrect;
+                results.push({
+                    question: item.question,
+                    userAnswer: userAnswer !== undefined ? item.options[userAnswer].text : '未作答',
+                    correctAnswer: item.options.find(o => o.isCorrect).text,
+                    isCorrect: isCorrect
+                });
+                if (isCorrect) score += 10;
+            });
+
+            document.getElementById('quizContainer').style.display = 'none';
+            document.getElementById('resultContainer').style.display = 'block';
+            document.getElementById('resultScore').textContent = `${score}/100`;
+            
+            const resultIcon = document.getElementById('resultIcon');
+            const resultTitle = document.getElementById('resultTitle');
+            const resultText = document.getElementById('resultText');
+            
+            if (score === 100) {
+                resultIcon.textContent = '🏆';
+                resultTitle.textContent = '满分通过！';
+                resultText.textContent = '恭喜您！您已完全掌握协助老年人进食进水的操作规范！';
+            } else if (score >= 80) {
+                resultIcon.textContent = '🎉';
+                resultTitle.textContent = '测试通过！';
+                resultText.textContent = '表现优秀！请继续保持学习！';
+            } else if (score >= 60) {
+                resultIcon.textContent = '👍';
+                resultTitle.textContent = '测试合格！';
+                resultText.textContent = '基本掌握，建议复习错题部分';
+            } else {
+                resultIcon.textContent = '📚';
+                resultTitle.textContent = '需要加强学习';
+                resultText.textContent = '建议重新学习课件内容后再次测试';
+            }
+
+            const detailsContainer = document.getElementById('resultDetails');
+            detailsContainer.innerHTML = results.map((result, index) => `
+                <div class="result-detail-item ${result.isCorrect ? 'correct' : 'wrong'}">
+                    <strong>第${index + 1}题：</strong>${result.isCorrect ? '正确' : '错误'}
+                    <br>题目：${result.question}
+                    <br>您的答案：${result.userAnswer}
+                    ${!result.isCorrect ? `<br>正确答案：${result.correctAnswer}` : ''}
+                </div>
+            `).join('');
+        }
+
+        function resetQuiz() {
+            currentAnswers = {};
+            timeLeft = 600;
+            document.getElementById('timer').textContent = '剩余时间：10:00';
+            document.getElementById('timer').classList.remove('warning');
+            document.getElementById('progressFill').style.width = '0%';
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('resultContainer').style.display = 'none';
+            document.getElementById('quizContainer').style.display = 'block';
+            renderQuestions();
+            startTimer();
+        }
+
+        document.getElementById('submitBtn').addEventListener('click', submitQuiz);
+        document.getElementById('retryBtn').addEventListener('click', resetQuiz);
+
+        renderQuestions();
+        startTimer();
+    </script>
+</body>
+</html>
